@@ -63,7 +63,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .casa span { display: flex; align-items: center; min-height: 36px; padding: 4px; font-weight: 500; font-size: 16px; line-height: 1.15; }
 .casa a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .casa .scene { border-radius: 4px; animation: luz .5s calc(.25s + var(--i) * .16s) steps(3) backwards; }
-@keyframes luz { from { filter: brightness(.22) saturate(.5); } }
+@keyframes luz { from { filter: brightness(.72) saturate(.85); } }
 .mv { transform-box: fill-box; transform-origin: center; }
 a:hover .tram, a:focus-visible .tram { animation: traca .28s linear infinite alternate; }
 @keyframes traca { to { transform: translate(2px, -2px); } }
