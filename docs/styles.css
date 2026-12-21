@@ -24,7 +24,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--g); }
 .sec { padding-block: clamp(64px, 8vw, 120px); }
 .lead { font-size: 19px; margin-top: 18px; }
-.scene { width: 100%; height: auto; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--linea); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 24px; border: 0; border-radius: 12px; background: var(--luz); color: var(--tinta); font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; transition: background .2s, transform .2s; }
 .btn:hover { background: #ffb26b; }
@@ -48,35 +48,18 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 /* Portada: la casa en corte */
 .hero { background: var(--azul); color: #fff; overflow: clip; }
-.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(50vw, 72svh)); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(50vw, 80svh)); gap: clamp(28px, 5vw, 80px); align-items: end; }
 .hero-t { align-self: center; padding-block: 40px; }
 .hero-t p { font-size: 19px; margin-top: 22px; max-width: 46ch; }
 .hero-t .acc { margin-top: 30px; }
 .hero-t .hint { font-size: 16px; }
-.casa-w { padding-top: 22px; }
-.techo svg { width: 100%; height: auto; }
-.ropa { transform-box: fill-box; transform-origin: 50% 0; animation: viento 3.6s ease-in-out infinite alternate; }
-.ropa:nth-of-type(2n) { animation-delay: -1.7s; }
-@keyframes viento { from { transform: skewX(-4deg); } to { transform: skewX(5deg); } }
+.casa-w { padding-top: 48px; }
 .casa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 12px 12px 4px; background: #fff; border-radius: 10px 10px 0 0; color: var(--tinta); }
 .casa a { display: block; text-decoration: none; }
 .casa span { display: flex; align-items: center; min-height: 36px; padding: 4px; font-weight: 500; font-size: 16px; line-height: 1.15; }
 .casa a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.casa .scene { border-radius: 4px; animation: luz .5s calc(.25s + var(--i) * .16s) steps(3) backwards; }
-@keyframes luz { from { filter: brightness(.72) saturate(.85); } }
-.mv { transform-box: fill-box; transform-origin: center; }
-a:hover .tram, a:focus-visible .tram { animation: traca .28s linear infinite alternate; }
-@keyframes traca { to { transform: translate(2px, -2px); } }
-.wheel { transition: transform 1.2s cubic-bezier(.3, 0, .2, 1); }
-a:hover .wheel, a:focus-visible .wheel { transform: rotate(144deg); }
-.reel { transform-origin: 0 100%; transition: transform 1s linear; }
-a:hover .reel, a:focus-visible .reel { transform: rotate(360deg); }
-.ax1, .ax2 { animation: flota 3.4s ease-in-out infinite alternate; }
-.ax2 { animation-delay: -1.8s; }
-@keyframes flota { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
-.wave { transform-origin: 0 100%; }
-a:hover .wave { animation: saluda .4s ease-in-out infinite alternate; }
-@keyframes saluda { to { transform: rotate(-16deg); } }
+.casa .scene { border-radius: 4px; }
+.casa a:hover .scene { filter: brightness(1.15); }
 
 /* Comparador */
 .filtro { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; }
@@ -122,6 +105,7 @@ dt { font-size: 15px; color: var(--gris); }
 .acertijo-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
 .pistas { counter-reset: n; display: grid; gap: 14px; margin: 30px 0 20px; font-size: 19px; line-height: 1.35; }
 .pistas li { counter-increment: n; display: flex; gap: 14px; align-items: center; }
+.pistas a { text-underline-offset: 4px; }
 .pistas li::before { content: counter(n); flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #2c3370; font-weight: 700; }
 .candado { width: 100%; max-width: 380px; margin-inline: auto; }
 .candado > svg { width: 78%; margin: auto; overflow: visible; }
@@ -153,6 +137,7 @@ td { font-weight: 700; font-size: 24px; }
 .grupos { background: #ffe8d3; }
 .planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 60px); margin: 44px 0 40px; }
 .planes article { display: flex; flex-direction: column; }
+.planes .scene { margin-bottom: 20px; border-radius: 14px; }
 .planes h3 + p { margin: 12px 0 20px; }
 .pr { margin-top: auto; }
 .pr b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
@@ -175,7 +160,7 @@ summary::after { content: "+"; font-size: 28px; line-height: 1; color: var(--azu
 details[open] summary::after { content: "−"; }
 summary:hover { color: var(--azul); }
 details p { padding: 0 40px 22px 0; }
-.cierre { padding-block: clamp(48px, 6vw, 84px); background: var(--azul); color: #fff; }
+.cierre { padding-block: clamp(72px, 10vw, 150px); background: linear-gradient(90deg, #12173de6, #12173d99), url("https://images.unsplash.com/photo-1552639738-d57e6c7265ec?auto=format&fit=crop&w=1600&h=600&q=70") center / cover, var(--tinta); color: #fff; }
 .cierre .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 
 /* Pie */
@@ -204,6 +189,8 @@ details p { padding: 0 40px 22px 0; }
 .hist p { font-size: 19px; margin-bottom: 18px; }
 .hist .ideal { margin: 28px 0 0; padding: 20px 22px; font-size: 17px; background: var(--s); border-radius: 14px; }
 .haces li { padding: 16px 0; font-size: 19px; font-weight: 500; line-height: 1.4; border-bottom: 2px solid var(--s); }
+.galeria { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.galeria .scene { border-radius: 18px; }
 .saber { grid-column: 1 / -1; }
 .saber dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(36px, 7vw, 110px); }
 .saber dl div { padding: 16px 0; border-color: var(--s); }
@@ -275,6 +262,7 @@ legend { margin-bottom: 14px; font-weight: 700; font-size: 22px; }
   .hero-in, .q-in, .acertijo-in, .precios, .dudas, .sedes, .planes, .linea, .q-cuerpo, .saber dl, .boleto { grid-template-columns: 1fr; }
   .hero-t { padding-block: 40px 0; }
   .casa-w { padding-top: 0; }
+  .galeria { grid-template-columns: 1fr; }
   .casa { gap: 0 8px; padding: 8px 8px 4px; }
   .casa span { min-height: 44px; font-size: 15px; }
   .fila { grid-template-columns: 1fr; }

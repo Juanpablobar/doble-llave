@@ -1,7 +1,7 @@
 // Genera las páginas de docs/ a partir de data.mjs. Uso: node src/build.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cuartos, sedes, precios, descuentoEntreSemana, cupon, dificultad, sustos, faq } from './data.mjs';
-import { scene } from './scenes.mjs';
+import { foto } from './fotos.mjs';
 
 const URL_BASE = 'https://juanpablobar.github.io/doble-llave/';
 const docs = new URL('../docs/', import.meta.url);
@@ -63,7 +63,7 @@ ${body(up)}
     <div><h2>Visítanos</h2>${sedes.map(s => `<p><b>${s.nombre}</b><br>${s.dir}<br>${s.tel}</p>`).join('')}</div>
     <div><h2>Horario</h2><p>Martes a viernes<br>13:00 a 22:00</p><p>Sábado y domingo<br>10:00 a 22:00</p><p>Lunes cerrado</p></div>
   </div>
-  <p class="wrap legal">Sitio de demostración. Doble Llave es un negocio ficticio: las direcciones, los teléfonos y las reservas no son reales.</p>
+  <p class="wrap legal">Sitio de demostración. Doble Llave es un negocio ficticio: las direcciones, los teléfonos y las reservas no son reales. Fotografías de <a href="https://unsplash.com/license">Unsplash</a>.</p>
 </footer>
 ${data}<script src="${up}app.js" defer></script>
 </body>
@@ -72,15 +72,14 @@ ${data}<script src="${up}app.js" defer></script>
 }
 
 /* ---------- Portada ---------- */
-const techo = `<div class="techo" aria-hidden="true"><svg viewBox="0 0 640 92"><path d="M96 92V56M176 92V56" stroke="#12173d" stroke-width="7"/><path d="M84 20h104v38a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8z" fill="#12173d"/><path d="M104 6h64l20 14H84z" fill="#12173d"/><path d="M84 32h104M84 46h104" stroke="#39427d" stroke-width="3"/><path d="M340 92V26M590 92V26" stroke="#fff" stroke-width="5"/><path d="M340 34q125 26 250 0" fill="none" stroke="#fff" stroke-width="2.5"/><path class="ropa" d="M376 40l34 5-2 34-34-3z" fill="#ff9b42"/><path class="ropa" d="M432 46l12 2q6 5 12 0l12-1 10 12-8 6-4-4v24h-26V60l-4 4-8-7z" fill="#ff9dbb"/><path class="ropa" d="M508 45l38-5 2 42-13 1-6-24-4 25-13 0z" fill="#ffd56b"/></svg></div>`;
-const casa = `<div class="casa-w">${techo}
+const casa = `<div class="casa-w">
 <ul class="casa">
-${['cine', 'boveda', 'botica', 'tranvia', 'submarino'].map((id, i) => `<li style="--i:${i}"><a href="cuartos/${id}.html">${scene(id)}<span>${cuartos.find(x => x.id === id).nombre}</span></a></li>`).join('\n')}
-<li style="--i:5"><a href="#sucursales">${scene('recepcion')}<span>Recepción</span></a></li>
+${['cine', 'boveda', 'botica', 'tranvia', 'submarino'].map((id, i) => `<li style="--i:${i}"><a href="cuartos/${id}.html">${foto(id, { sizes: '(max-width: 820px) 46vw, 26vw', pronto: true })}<span>${cuartos.find(x => x.id === id).nombre}</span></a></li>`).join('\n')}
+<li style="--i:5"><a href="#sucursales">${foto('recepcion', { sizes: '(max-width: 820px) 46vw, 26vw', pronto: true })}<span>Recepción</span></a></li>
 </ul></div>`;
 
 const fila = q => `<li class="fila" data-id="${q.id}" data-min="${q.min}" data-max="${q.max}" data-ninos="${+q.ninos}" data-primera="${+q.primera}" data-susto="${q.susto}" style="--c:${q.color};--s:${q.suave}">
-  <a class="fila-img" href="cuartos/${q.id}.html" tabindex="-1" aria-hidden="true">${scene(q.id)}</a>
+  <a class="fila-img" href="cuartos/${q.id}.html" tabindex="-1" aria-hidden="true">${foto(q.id, { sizes: '(max-width: 820px) 92vw, 45vw' })}</a>
   <div class="fila-t">
     <h3><a href="cuartos/${q.id}.html">${q.nombre}</a></h3>
     <p>${q.corto}</p>
@@ -146,18 +145,18 @@ page({
   <div class="wrap sec acertijo-in">
     <div>
       <h2>Practica con este candado</h2>
-      <p class="lead">La combinación está escondida en los dibujos de la casa. Si lo abres, te llevas ${cupon.pct}% de descuento.</p>
+      <p class="lead">La combinación está escondida en las páginas de tres cuartos. Si lo abres, te llevas ${cupon.pct}% de descuento.</p>
       <ol class="pistas">
-        <li>Ventanas encendidas en el tranvía</li>
-        <li>Frascos amarillos en la botica</li>
-        <li>Ajolotes en la ventana del submarino</li>
+        <li><span>Sobresaltos en <a href="cuartos/cine.html">Función de medianoche</a></span></li>
+        <li><span>Asientos en <a href="cuartos/tranvia.html">El último tranvía</a></span></li>
+        <li><span>Cerraduras en <a href="cuartos/boveda.html">Bóveda 9</a></span></li>
       </ol>
-      <a class="lk" href="#contenido">Subir a revisar la casa</a>
+      <p>Lee con calma cada página: el número está escrito con letra. El candado recuerda lo que lleves puesto.</p>
     </div>
     <div class="candado" id="candado">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="arco" d="M70 160V94a80 80 0 0 1 160 0v66" fill="none" stroke="#dfe5ff" stroke-width="28"/></svg>
       <div class="cuerpo">
-        <div class="diales">${['tranvía', 'botica', 'submarino'].map((n, i) => `<div class="dial" role="group" aria-label="Número ${i + 1}, ${n}"><button type="button" data-i="${i}" data-d="1" aria-label="Subir">▲</button><output>0</output><button type="button" data-i="${i}" data-d="-1" aria-label="Bajar">▼</button></div>`).join('')}</div>
+        <div class="diales">${['sobresaltos', 'asientos', 'cerraduras'].map((n, i) => `<div class="dial" role="group" aria-label="Número ${i + 1}, ${n}"><button type="button" data-i="${i}" data-d="1" aria-label="Subir">▲</button><output>0</output><button type="button" data-i="${i}" data-d="-1" aria-label="Bajar">▼</button></div>`).join('')}</div>
         <button type="button" class="btn ink" id="abrir">Abrir</button>
         <p id="msg" role="status">Usa las flechas para girar cada número.</p>
       </div>
@@ -182,9 +181,9 @@ page({
   <div class="wrap sec">
     <h2>También para fiestas, empresas y escuelas</h2>
     <div class="planes">
-      <article><h3>Cumpleaños</h3><p>Un cuarto para hasta 8 invitados y después el patio de Casa Roma por hora y media. Puedes traer el pastel; nosotros ponemos platos, velas y agua fresca.</p><p class="pr"><b>${pesos(3400)}</b> hasta 8 personas</p></article>
-      <article><h3>Empresas</h3><p>Hasta 30 personas repartidas en los cinco cuartos al mismo tiempo. Al terminar, una facilitadora conversa con cada equipo sobre cómo se comunicaron. Emitimos factura.</p><p class="pr"><b>${pesos(420)}</b> por persona, desde 12</p></article>
-      <article><h3>Escuelas</h3><p>Visitas de martes a viernes por la mañana, con acertijos ajustados a primaria o secundaria. Los docentes acompañan sin costo.</p><p class="pr"><b>${pesos(180)}</b> por estudiante, desde 15</p></article>
+      <article>${foto('cumple', { alt: true, sizes: '(max-width: 820px) 92vw, 30vw' })}<h3>Cumpleaños</h3><p>Un cuarto para hasta 8 invitados y después el patio de Casa Roma por hora y media. Puedes traer el pastel; nosotros ponemos platos, velas y agua fresca.</p><p class="pr"><b>${pesos(3400)}</b> hasta 8 personas</p></article>
+      <article>${foto('empresa', { alt: true, sizes: '(max-width: 820px) 92vw, 30vw' })}<h3>Empresas</h3><p>Hasta 30 personas repartidas en los cinco cuartos al mismo tiempo. Al terminar, una facilitadora conversa con cada equipo sobre cómo se comunicaron. Emitimos factura.</p><p class="pr"><b>${pesos(420)}</b> por persona, desde 12</p></article>
+      <article>${foto('escuela', { alt: true, sizes: '(max-width: 820px) 92vw, 30vw' })}<h3>Escuelas</h3><p>Visitas de martes a viernes por la mañana, con acertijos ajustados a secundaria, preparatoria o universidad. Los docentes acompañan sin costo.</p><p class="pr"><b>${pesos(180)}</b> por estudiante, desde 15</p></article>
     </div>
     <p>Para apartar un evento, llámanos al ${sedes[0].tel} con dos semanas de anticipación.</p>
   </div>
@@ -217,7 +216,7 @@ for (const q of cuartos) {
     title: `${q.nombre} | Doble Llave`, desc: q.corto,
     body: up => `<section class="q-hero"><div class="wrap q-in">
   <div><a class="volver" href="${up}index.html#cuartos">← Todos los cuartos</a><h1>${q.nombre}</h1><p>${q.corto}</p><p class="acc"><a class="btn" href="${up}reservar.html?cuarto=${q.id}">Reservar este cuarto</a></p></div>
-  ${scene(q.id, q.alt)}
+  ${foto(q.id, { alt: true, sizes: '(max-width: 820px) 92vw, 52vw', pronto: true })}
 </div></section>
 <section class="ficha" aria-label="Datos del cuarto"><dl class="wrap">
   <div><dt>Dificultad</dt><dd>${nivel(q.dif)}${dificultad[q.dif]}</dd></div>
@@ -229,6 +228,7 @@ for (const q of cuartos) {
 <div class="wrap sec q-cuerpo">
   <section class="hist"><h2>La historia</h2>${q.historia.map(t => `<p>${t}</p>`).join('')}<p class="ideal">${q.ideal}</p></section>
   <section><h2>Lo que vas a hacer</h2><ul class="haces">${q.haces.map(t => `<li>${t}</li>`).join('')}</ul></section>
+  <section class="galeria" aria-label="Fotos del ambiente">${[2, 3].map(n => foto(q.id + n, { alt: true, sizes: '(max-width: 820px) 92vw, 46vw' })).join('')}</section>
   <section class="saber"><h2>Antes de venir</h2><dl>
     <div><dt>Miedo</dt><dd>${q.susto_txt}</dd></div>
     <div><dt>Esfuerzo</dt><dd>${q.esfuerzo}</dd></div>
@@ -236,7 +236,7 @@ for (const q of cuartos) {
     <div><dt>Precio</dt><dd>Desde ${pesos(mejor)} por persona, entre semana y con equipo de ${q.max}. <a href="${up}index.html#precios">Ver todos los precios</a></dd></div>
   </dl></section>
 </div>
-<section class="wrap sec otros"><h2>Los otros cuartos de la casa</h2><ul>${cuartos.filter(o => o !== q).map(o => `<li><a href="${o.id}.html">${scene(o.id)}<b>${o.nombre}</b><span>${dificultad[o.dif]}, ${o.min} a ${o.max} personas</span></a></li>`).join('')}</ul></section>`,
+<section class="wrap sec otros"><h2>Los otros cuartos de la casa</h2><ul>${cuartos.filter(o => o !== q).map(o => `<li><a href="${o.id}.html">${foto(o.id, { sizes: '(max-width: 820px) 46vw, 23vw' })}<b>${o.nombre}</b><span>${dificultad[o.dif]}, ${o.min} a ${o.max} personas</span></a></li>`).join('')}</ul></section>`,
   });
 }
 
@@ -253,7 +253,7 @@ page({
 <form class="wrap r-in" id="reserva" novalidate>
   <div class="pasos">
     <fieldset><legend>¿En qué casa?</legend><div class="ops dos">${sedes.map(s => `<label><input type="radio" name="sede" value="${s.id}"><span><b>${s.nombre}</b>${s.ciudad}</span></label>`).join('')}</div></fieldset>
-    <fieldset><legend>¿Qué cuarto?</legend><div class="ops tres">${cuartos.map(q => `<label class="con-img"><input type="radio" name="cuarto" value="${q.id}"><span>${scene(q.id)}<b>${q.nombre}</b><em>${q.min} a ${q.max} personas, ${dificultad[q.dif].toLowerCase()}</em></span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>¿Qué cuarto?</legend><div class="ops tres">${cuartos.map(q => `<label class="con-img"><input type="radio" name="cuarto" value="${q.id}"><span>${foto(q.id, { sizes: '(max-width: 820px) 46vw, 20vw' })}<b>${q.nombre}</b><em>${q.min} a ${q.max} personas, ${dificultad[q.dif].toLowerCase()}</em></span></label>`).join('')}</div></fieldset>
     <fieldset><legend>¿Cuántos juegan?</legend><div class="ops nums">${[2, 3, 4, 5, 6, 7, 8].map(n => `<label><input type="radio" name="gente" value="${n}"><span><b>${n}</b></span></label>`).join('')}</div></fieldset>
     <fieldset><legend>¿Qué día?</legend><div class="ops dias" id="dias"></div></fieldset>
     <fieldset><legend>¿A qué hora?</legend><div class="ops horas" id="horas"></div></fieldset>
@@ -276,6 +276,6 @@ page({
 page({
   file: '404.html', cls: 'cuarto', style: '--c:#2b3fe0;--s:#e6ebff', title: 'Página no encontrada | Doble Llave', desc: 'Esta puerta no lleva a ningún lado.',
   base: '\n<base href="/doble-llave/">', // GitHub Pages sirve el 404 desde cualquier ruta
-  body: () => `<section class="q-hero"><div class="wrap q-in"><div><h1>Esta puerta no lleva a ningún lado</h1><p>La página que buscas no existe o cambió de lugar.</p><p class="acc"><a class="btn" href="index.html">Volver a la casa</a></p></div>${scene('recepcion')}</div></section>`,
+  body: () => `<section class="q-hero"><div class="wrap q-in"><div><h1>Esta puerta no lleva a ningún lado</h1><p>La página que buscas no existe o cambió de lugar.</p><p class="acc"><a class="btn" href="index.html">Volver a la casa</a></p></div>${foto('recepcion', { alt: true, pronto: true })}</div></section>`,
 });
 console.log('Sitio generado en docs/');

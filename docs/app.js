@@ -41,25 +41,28 @@ if (filtro) {
 /* Candado */
 const candado = $('#candado');
 if (candado) {
-  const clave = [4, 7, 2], num = [0, 0, 0], outs = $$('output', candado), msg = $('#msg');
+  const clave = [2, 4, 3], num = [0, 0, 0], outs = $$('output', candado), msg = $('#msg');
+  // Conserva los números mientras se visitan las páginas de los cuartos
+  (memoria.get('dl-candado') || '').split('').forEach((x, i) => { if (i < 3 && /\d/.test(x)) { num[i] = +x; outs[i].textContent = x; } });
   candado.onclick = e => {
     const b = e.target.closest('[data-i]');
     if (b) {
       const i = +b.dataset.i;
       num[i] = (num[i] + +b.dataset.d + 10) % 10;
       outs[i].textContent = num[i];
+      memoria.set('dl-candado', num.join(''));
       return;
     }
     if (!e.target.closest('#abrir')) return;
     const bien = num.filter((x, i) => x === clave[i]).length;
     candado.classList.remove('no', 'abierto');
     if (bien === 3) {
-      memoria.set('dl-cupon', 'TINACO');
+      memoria.set('dl-cupon', 'CERROJO');
       candado.classList.add('abierto');
-      msg.innerHTML = '¡Abierto! Tu código es <b>TINACO</b> y ya está puesto en <a href="reservar.html">tu reserva</a>.';
+      msg.innerHTML = '¡Abierto! Tu código es <b>CERROJO</b> y ya está puesto en <a href="reservar.html">tu reserva</a>.';
       return;
     }
-    msg.textContent = bien ? `Todavía no. Llevas ${bien} de 3 números en su lugar.` : 'Todavía no. Vuelve a contar con calma.';
+    msg.textContent = bien ? `Todavía no. Llevas ${bien} de 3 números en su lugar.` : 'Todavía no. Vuelve a leer con calma.';
     void candado.offsetWidth; // reinicia la animación
     candado.classList.add('no');
   };
