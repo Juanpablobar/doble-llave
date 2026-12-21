@@ -28,7 +28,7 @@ export async function crearCuarto(renderer, datos) {
   const [yeso, tablones, madera, claro, ...resto] = await Promise.all([
     cargar(unsplash('1533628635777-112b2239b1c7', 1600)), cargar(unsplash('1585773818428-b50bebdc2344')),
     cargar(unsplash('1576092762791-dd9e2220abd1')), cargar(unsplash('1564512533667-015a90133f04', 900)),
-    ...datos.cuartos.map(q => cargar(q.foto)), cargar('../img/mapa-roma.svg'), cargar('../img/mapa-americana.svg'),
+    ...datos.cuartos.map(q => cargar(q.foto)), cargar('img/mapa-roma.svg'), cargar('img/mapa-americana.svg'),
     document.fonts.load('700 40px Rubik'), document.fonts.load('500 40px Rubik'),
   ]);
   const fotos = resto.slice(0, datos.cuartos.length), mapas = resto.slice(datos.cuartos.length, datos.cuartos.length + 2);

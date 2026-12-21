@@ -49,7 +49,7 @@ const decir = (texto, seg = 0) => {
 
 /* ---- Escena ---- */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#vista'), antialias: true, powerPreference: 'high-performance' }); } catch { location.replace('../index.html'); throw new Error('Este navegador no puede mostrar el cuarto en 3D'); }
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#vista'), antialias: true, powerPreference: 'high-performance' }); } catch { location.replace('sitio.html'); throw new Error('Este navegador no puede mostrar el cuarto en 3D'); }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
@@ -90,9 +90,9 @@ const nivelHtml = n => `<span class="nivel" role="img" aria-label="Dificultad ${
 const fichaCuarto = id => {
   const q = D.cuartos.find(c => c.id === id), ya = E.empujados.includes(id);
   return `<h2>${q.nombre}</h2><p>${q.corto}</p><dl><div><dt>Dificultad</dt><dd>${nivelHtml(q.dif)}${q.nivel}</dd></div><div><dt>Equipo</dt><dd>${q.min} a ${q.max} personas</dd></div><div><dt>Edad</dt><dd>Desde ${q.edad} años</dd></div><div><dt>Miedo</dt><dd>${q.miedo}</dd></div><div><dt>Dónde</dt><dd>${q.donde}</dd></div></dl>
-    <div class="acc">${E.abierto ? `<a class="btn" href="../reservar.html?cuarto=${id}">Reservar</a>` : `<button class="btn" data-empujar="${id}"${ya ? ' disabled' : ''}>${ya ? 'Ya está empujado' : 'Empujar el cuadro'}</button>`}<a class="lk" href="../cuartos/${id}.html" target="_blank" rel="noopener">Ver todo sobre este cuarto</a></div>`;
+    <div class="acc">${E.abierto ? `<a class="btn" href="reservar.html?cuarto=${id}">Reservar</a>` : `<button class="btn" data-empujar="${id}"${ya ? ' disabled' : ''}>${ya ? 'Ya está empujado' : 'Empujar el cuadro'}</button>`}<a class="lk" href="cuartos/${id}.html" target="_blank" rel="noopener">Ver todo sobre este cuarto</a></div>`;
 };
-const fichaSede = i => { const s = D.sedes[i]; return `<h2>${s.nombre}, ${s.ciudad}</h2><p><b>${s.dir}</b><br>${s.nota}</p><dl>${s.llegar.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div><dt>Horario</dt><dd>Martes a viernes, 13:00 a 22:00. Sábado y domingo, 10:00 a 22:00.</dd></div><div><dt>Teléfono</dt><dd>${s.tel}</dd></div></dl><div class="acc"><a class="btn" href="../reservar.html?sede=${s.id}">Reservar en ${s.nombre}</a></div>`; };
+const fichaSede = i => { const s = D.sedes[i]; return `<h2>${s.nombre}, ${s.ciudad}</h2><p><b>${s.dir}</b><br>${s.nota}</p><dl>${s.llegar.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div><dt>Horario</dt><dd>Martes a viernes, 13:00 a 22:00. Sábado y domingo, 10:00 a 22:00.</dd></div><div><dt>Teléfono</dt><dd>${s.tel}</dd></div></dl><div class="acc"><a class="btn" href="reservar.html?sede=${s.id}">Reservar en ${s.nombre}</a></div>`; };
 
 const nombres = { fusibles: 'Caja de luz', puerta: 'Puerta', teclado: 'Teclado de la puerta', reloj: 'Reloj', nota: 'Nota', radio: 'Radio', cajon: 'Cajón', precios: 'Precios', regalo: 'Regalo', llave: 'Llave', 'mapa-roma': 'Mapa de Casa Roma', 'mapa-americana': 'Mapa de Casa Americana' };
 D.cuartos.forEach(q => { nombres['cuadro-' + q.id] = 'Cuadro: ' + q.nombre; });
@@ -119,8 +119,8 @@ const acciones = {
   },
   reloj() { abrir('<h2>60 minutos en el reloj</h2><p>Todos los cuartos duran una hora. Tu visita completa toma 90 minutos:</p><dl><div><dt>15 min</dt><dd>Llegan, guardan sus cosas y su anfitrión les cuenta la historia.</dd></div><div><dt>60 min</dt><dd>Juegan. Hay pistas por radio sin límite.</dd></div><div><dt>15 min</dt><dd>Les explicamos lo que faltó y se toman la foto.</dd></div></dl>', 'reloj', 1.7); },
   radio() { abrir('<h2>La radio de Inés</h2><p>En Doble Llave cada equipo tiene un anfitrión que lo sigue por cámara y ayuda por radio cuantas veces quieran. Aquí funciona igual.</p><p>Nadie se queda encerrado de verdad: siempre hay un botón verde que abre la puerta.</p><div class="acc"><button class="btn" data-pista>Pedir una pista</button></div>', 'radio', 0.95); },
-  precios() { abrir(`<h2>Mientras más son, menos paga cada quien</h2><table><thead><tr><th>Equipo</th><th>Mar a jue</th><th>Vie a dom</th></tr></thead><tbody>${D.precios.map(p => `<tr><th>${p.min === p.max ? p.min : `${p.min} a ${p.max}`} personas</th><td>${pesos(p.pp - D.descuentoEntreSemana)}</td><td>${pesos(p.pp)}</td></tr>`).join('')}</tbody></table><p>Es por persona e incluye la hora de juego, pistas, casillero y foto.</p><div class="acc"><a class="btn" href="../reservar.html">Reservar</a></div>`, 'precios', 1.45); },
-  regalo() { abrir('<h2>Este regalo es para un cumpleaños</h2><p>También recibimos grupos:</p><dl><div><dt>Cumpleaños</dt><dd>Un cuarto y el patio de Casa Roma, $3,400 hasta 8 personas.</dd></div><div><dt>Empresas</dt><dd>Hasta 30 personas al mismo tiempo, $420 por persona.</dd></div><div><dt>Escuelas</dt><dd>Mañanas de martes a viernes, $180 por estudiante.</dd></div></dl><div class="acc"><a class="lk" href="../index.html#grupos">Ver los planes para grupos</a></div>', 'regalo', 1.15); },
+  precios() { abrir(`<h2>Mientras más son, menos paga cada quien</h2><table><thead><tr><th>Equipo</th><th>Mar a jue</th><th>Vie a dom</th></tr></thead><tbody>${D.precios.map(p => `<tr><th>${p.min === p.max ? p.min : `${p.min} a ${p.max}`} personas</th><td>${pesos(p.pp - D.descuentoEntreSemana)}</td><td>${pesos(p.pp)}</td></tr>`).join('')}</tbody></table><p>Es por persona e incluye la hora de juego, pistas, casillero y foto.</p><div class="acc"><a class="btn" href="reservar.html">Reservar</a></div>`, 'precios', 1.45); },
+  regalo() { abrir('<h2>Este regalo es para un cumpleaños</h2><p>También recibimos grupos:</p><dl><div><dt>Cumpleaños</dt><dd>Un cuarto y el patio de Casa Roma, $3,400 hasta 8 personas.</dd></div><div><dt>Empresas</dt><dd>Hasta 30 personas al mismo tiempo, $420 por persona.</dd></div><div><dt>Escuelas</dt><dd>Mañanas de martes a viernes, $180 por estudiante.</dd></div></dl><div class="acc"><a class="lk" href="sitio.html#grupos">Ver los planes para grupos</a></div>', 'regalo', 1.15); },
   'mapa-roma'() { abrir(fichaSede(0), 'mapa-roma', 1.35); },
   'mapa-americana'() { abrir(fichaSede(1), 'mapa-americana', 1.35); },
 };

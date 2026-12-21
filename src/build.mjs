@@ -22,8 +22,8 @@ const enSedes = q => q.sedes.map(s => sedes.find(x => x.id === s).nombre).join('
 function page({ file, title, desc, body, cls = '', style = '', data = '', base = '' }) {
   const up = file.includes('/') ? '../' : '';
   const nav = [['#cuartos', 'Cuartos'], ['#visita', 'Cómo funciona'], ['#precios', 'Precios'], ['#grupos', 'Grupos'], ['#sucursales', 'Sucursales'], ['#dudas', 'Dudas']];
-  const home = file === 'index.html' ? '' : up + 'index.html';
-  const url = URL_BASE + (file === 'index.html' ? '' : file);
+  const home = file === 'sitio.html' ? '' : up + 'sitio.html';
+  const url = URL_BASE + (file);
   writeFileSync(new URL(file, docs), `<!DOCTYPE html>
 <html lang="es-MX">
 <head>
@@ -60,7 +60,7 @@ ${body(up)}
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="logo" href="${home || '#contenido'}">${logo}Doble Llave</a><p>Cuartos de escape en Ciudad de México y Guadalajara.</p></div>
-    <div><h2>Cuartos</h2>${cuartos.map(q => `<a href="${up}cuartos/${q.id}.html">${q.nombre}</a>`).join('')}</div>
+    <div><h2>Cuartos</h2>${cuartos.map(q => `<a href="${up}cuartos/${q.id}.html">${q.nombre}</a>`).join('')}<a href="${up}index.html">Cuarto de práctica en 3D</a></div>
     <div><h2>Visítanos</h2>${sedes.map(s => `<p><b>${s.nombre}</b><br>${s.dir}<br>${s.tel}</p>`).join('')}</div>
     <div><h2>Horario</h2><p>Martes a viernes<br>13:00 a 22:00</p><p>Sábado y domingo<br>10:00 a 22:00</p><p>Lunes cerrado</p></div>
   </div>
@@ -103,7 +103,7 @@ const croquis = {
 };
 
 page({
-  file: 'index.html', cls: 'home',
+  file: 'sitio.html', cls: 'home',
   title: 'Doble Llave: cuartos de escape en CDMX y Guadalajara',
   desc: 'Cinco cuartos de escape para equipos de 2 a 8 personas. Elige tu historia, junta a tu equipo y encuentra la salida en 60 minutos.',
   body: () => `<section class="hero">
@@ -216,7 +216,7 @@ for (const q of cuartos) {
     file: `cuartos/${q.id}.html`, cls: 'cuarto', style: `--c:${q.color};--s:${q.suave}`,
     title: `${q.nombre} | Doble Llave`, desc: q.corto,
     body: up => `<section class="q-hero"><div class="wrap q-in">
-  <div><a class="volver" href="${up}index.html#cuartos">← Todos los cuartos</a><h1>${q.nombre}</h1><p>${q.corto}</p><p class="acc"><a class="btn" href="${up}reservar.html?cuarto=${q.id}">Reservar este cuarto</a></p></div>
+  <div><a class="volver" href="${up}sitio.html#cuartos">← Todos los cuartos</a><h1>${q.nombre}</h1><p>${q.corto}</p><p class="acc"><a class="btn" href="${up}reservar.html?cuarto=${q.id}">Reservar este cuarto</a></p></div>
   ${foto(q.id, { alt: true, sizes: '(max-width: 820px) 92vw, 52vw', pronto: true })}
 </div></section>
 <section class="ficha" aria-label="Datos del cuarto"><dl class="wrap">
@@ -234,7 +234,7 @@ for (const q of cuartos) {
     <div><dt>Miedo</dt><dd>${q.susto_txt}</dd></div>
     <div><dt>Esfuerzo</dt><dd>${q.esfuerzo}</dd></div>
     <div><dt>Accesibilidad</dt><dd>${q.acceso}</dd></div>
-    <div><dt>Precio</dt><dd>Desde ${pesos(mejor)} por persona, entre semana y con equipo de ${q.max}. <a href="${up}index.html#precios">Ver todos los precios</a></dd></div>
+    <div><dt>Precio</dt><dd>Desde ${pesos(mejor)} por persona, entre semana y con equipo de ${q.max}. <a href="${up}sitio.html#precios">Ver todos los precios</a></dd></div>
   </dl></section>
 </div>
 <section class="wrap sec otros"><h2>Los otros cuartos de la casa</h2><ul>${cuartos.filter(o => o !== q).map(o => `<li><a href="${o.id}.html">${foto(o.id, { sizes: '(max-width: 820px) 46vw, 23vw' })}<b>${o.nombre}</b><span>${dificultad[o.dif]}, ${o.min} a ${o.max} personas</span></a></li>`).join('')}</ul></section>`,
@@ -277,32 +277,34 @@ page({
 page({
   file: '404.html', cls: 'cuarto', style: '--c:#2b3fe0;--s:#e6ebff', title: 'Página no encontrada | Doble Llave', desc: 'Esta puerta no lleva a ningún lado.',
   base: '\n<base href="/doble-llave/">', // GitHub Pages sirve el 404 desde cualquier ruta
-  body: () => `<section class="q-hero"><div class="wrap q-in"><div><h1>Esta puerta no lleva a ningún lado</h1><p>La página que buscas no existe o cambió de lugar.</p><p class="acc"><a class="btn" href="index.html">Volver a la casa</a></p></div>${foto('recepcion', { alt: true, pronto: true })}</div></section>`,
+  body: () => `<section class="q-hero"><div class="wrap q-in"><div><h1>Esta puerta no lleva a ningún lado</h1><p>La página que buscas no existe o cambió de lugar.</p><p class="acc"><a class="btn" href="sitio.html">Volver a la casa</a></p></div>${foto('recepcion', { alt: true, pronto: true })}</div></section>`,
 });
-/* ---------- Dentro: la versión jugable en 3D (el juego vive en docs/dentro/) ---------- */
+/* ---------- Inicio: el cuarto jugable en 3D (su código vive en docs/dentro/) ---------- */
 for (const s of sedes) writeFileSync(new URL(`img/mapa-${s.id}.svg`, docs), croquis[s.id].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" ') + '\n');
 const datosJuego = {
   precios, descuentoEntreSemana, cupon: { codigo: cupon.codigo, pct: cupon.pct }, sedes,
   cuartos: cuartos.map(q => ({ id: q.id, nombre: q.nombre, corto: q.corto, color: q.color, min: q.min, max: q.max, edad: q.edad, dif: q.dif, nivel: dificultad[q.dif], miedo: sustos[q.susto], donde: enSedes(q), foto: `https://images.unsplash.com/photo-${fotos[q.id][0]}?auto=format&fit=crop&ar=8:5&w=900&q=75` })),
 };
-writeFileSync(new URL('dentro/index.html', docs), `<!DOCTYPE html>
+writeFileSync(new URL('index.html', docs), `<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Estás adentro | Doble Llave</title>
+<title>Doble Llave: cuartos de escape en CDMX y Guadalajara</title>
+<script>if (/^#(cuartos|visita|precios|grupos|sucursales|dudas)$/.test(location.hash)) location.replace('sitio.html' + location.hash);</script>
+<link rel="canonical" href="${URL_BASE}">
 <meta name="description" content="Se cerró la puerta y se fue la luz. Explora el cuarto, resuelve los acertijos y encuentra la salida.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="Estás adentro de Doble Llave">
 <meta property="og:description" content="Se cerró la puerta y se fue la luz. ¿Puedes salir?">
 <meta property="og:image" content="${URL_BASE}img/dentro.png">
-<meta property="og:url" content="${URL_BASE}dentro/">
+<meta property="og:url" content="${URL_BASE}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="dentro/estilo.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -312,7 +314,7 @@ writeFileSync(new URL('dentro/index.html', docs), `<!DOCTYPE html>
 <div class="barra">
   <h1>${logo}Doble Llave</h1>
   <button class="chip" id="mudo" type="button" aria-pressed="false">Silenciar</button>
-  <a class="chip verde" href="../index.html">Salir al sitio</a>
+  <a class="chip verde" href="sitio.html">Salir al sitio</a>
 </div>
 <div id="objetos" role="group" aria-label="Objetos del cuarto"></div>
 <p id="ayuda">Arrastra para mirar alrededor y toca lo que te llame la atención</p>
@@ -330,13 +332,19 @@ writeFileSync(new URL('dentro/index.html', docs), `<!DOCTYPE html>
   <h2 tabindex="-1">Saliste.</h2>
   <p class="t"></p>
   <p>Este era el cuarto de práctica. Los de verdad duran 60 minutos y se juegan en equipo. Te ganaste ${cupon.pct}% de descuento con el código <b>${cupon.codigo}</b>, que ya está puesto en tu reserva.</p>
-  <div class="acc"><a class="btn dos" href="../reservar.html">Reservar un cuarto</a><a class="lk" href="../index.html">Ver el sitio completo</a><button class="lk" id="otra" type="button" style="background:none;border:0;padding:0">Jugar otra vez</button></div>
+  <div class="acc"><a class="btn dos" href="reservar.html">Reservar un cuarto</a><a class="lk" href="sitio.html">Ver el sitio completo</a><button class="lk" id="otra" type="button" style="background:none;border:0;padding:0">Jugar otra vez</button></div>
 </section>
-<noscript><p style="position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#05060f">El cuarto necesita JavaScript. <a href="../index.html">Ver el sitio sin juego</a></p></noscript>
+<noscript><p style="position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#05060f">El cuarto necesita JavaScript. <a href="sitio.html">Ver el sitio sin juego</a></p></noscript>
 <script type="application/json" id="datos">${JSON.stringify(datosJuego)}</script>
-<script>addEventListener('error', () => { if (!document.body.classList.contains('despierto')) document.getElementById('cargando').innerHTML = 'No pudimos abrir el cuarto en este navegador. <a href="../index.html" style="pointer-events:auto">Ver el sitio</a>'; }, true);</script>
-<script type="module" src="juego.js"></script>
+<script>addEventListener('error', () => { if (!document.body.classList.contains('despierto')) document.getElementById('cargando').innerHTML = 'No pudimos abrir el cuarto en este navegador. <a href="sitio.html" style="pointer-events:auto">Ver el sitio</a>'; }, true);</script>
+<script type="module" src="dentro/juego.js"></script>
 </body>
 </html>
 `);
 console.log('Sitio generado en docs/');
+
+/* La dirección anterior del cuarto lleva al inicio */
+writeFileSync(new URL('dentro/index.html', docs), `<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Doble Llave</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="${URL_BASE}"></head>
+<body><p><a href="../">Entrar al cuarto</a></p></body></html>
+`);

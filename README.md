@@ -2,7 +2,9 @@
 
 Sitio web de demostración para un local de escape rooms ficticio, con casas en Ciudad de México y Guadalajara.
 
-**Ver el sitio:** https://juanpablobar.github.io/doble-llave/
+**Entrar al cuarto:** https://juanpablobar.github.io/doble-llave/
+
+**Ver el sitio sin juego:** https://juanpablobar.github.io/doble-llave/sitio.html
 
 ![Portada de Doble Llave](docs/img/portada.png)
 
@@ -14,9 +16,7 @@ Sitio web de demostración para un local de escape rooms ficticio, con casas en 
 - Un candado que se abre con datos escondidos en las páginas de los cuartos y da un descuento
 - Reserva de prueba con disponibilidad de ejemplo y total en vivo (no envía ni guarda datos)
 
-## Versión interactiva
-
-**Entrar al cuarto:** https://juanpablobar.github.io/doble-llave/dentro/
+## La página de inicio es un cuarto
 
 ![El cuarto interactivo](docs/img/dentro.png)
 

@@ -164,7 +164,7 @@ if (form) {
         <div><dt>Dónde</dt><dd>${s.nombre}, ${s.dir}, ${s.ciudad}</dd></div>
         <div><dt>Equipo</dt><dd>${t.g} personas, desde ${t.c.edad} años</dd></div>
         <div><dt>Total</dt><dd>${pesos(t.total)}</dd></div></dl></div></div>
-      <p class="acc"><button type="button" class="btn">Cambiar algo</button><a class="lk" href="index.html">Volver a la portada</a></p>`;
+      <p class="acc"><button type="button" class="btn">Cambiar algo</button><a class="lk" href="sitio.html">Volver a la portada</a></p>`;
     $('#listo-t').textContent = `Listo, ${equipo}. Los esperamos.`; // texto del usuario: nunca como HTML
     $('.boleto i', listo).replaceWith($('input[name=cuarto]:checked + span .scene', form).cloneNode(true));
     const ver = v => { listo.hidden = !v; form.hidden = v; $('.r-cab').hidden = v; scrollTo({ top: 0, behavior: 'instant' }); };
