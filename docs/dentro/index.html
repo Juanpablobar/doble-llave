@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estás adentro | Doble Llave</title>
+<meta name="description" content="Se cerró la puerta y se fue la luz. Explora el cuarto, resuelve los acertijos y encuentra la salida.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:title" content="Estás adentro de Doble Llave">
+<meta property="og:description" content="Se cerró la puerta y se fue la luz. ¿Puedes salir?">
+<meta property="og:image" content="https://juanpablobar.github.io/doble-llave/img/dentro.png">
+<meta property="og:url" content="https://juanpablobar.github.io/doble-llave/dentro/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="vista" aria-label="Cuarto cerrado en 3D. Usa las flechas para girar y la lista de objetos para interactuar." role="img"></canvas>
+<div class="parpado a"></div><div class="parpado b"></div>
+<p id="cargando">Abriendo los ojos…</p>
+<div class="barra">
+  <h1><svg class="mark" viewBox="0 0 40 40" stroke="currentColor" aria-hidden="true"><g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="28" cy="12" r="8"/><path d="M20 15v21M20 27h8M20 36h6"/></g></svg>Doble Llave</h1>
+  <button class="chip" id="mudo" type="button" aria-pressed="false">Silenciar</button>
+  <a class="chip verde" href="../index.html">Salir al sitio</a>
+</div>
+<div id="objetos" role="group" aria-label="Objetos del cuarto"></div>
+<p id="ayuda">Arrastra para mirar alrededor y toca lo que te llame la atención</p>
+<button class="giro" id="izq" type="button" aria-label="Girar a la izquierda">‹</button>
+<button class="giro" id="der" type="button" aria-label="Girar a la derecha">›</button>
+<div id="pista-obj" hidden></div><div id="marca" hidden></div>
+<div id="voz" role="status"><b>Inés</b><p></p></div>
+<div class="abajo">
+  <button class="chip" id="pedir" type="button">Pedir pista</button>
+  <div id="cosas"><button class="chip" id="i-llave" type="button" hidden>Llave de latón</button><button class="chip" id="i-num" type="button" hidden></button><button class="chip" id="i-uv" type="button" aria-pressed="false" hidden><span>Luz negra</span></button></div>
+</div>
+<aside id="panel" aria-label="Lo que encontraste" hidden><button id="cerrar" type="button" aria-label="Cerrar">×</button><div id="hoja"></div></aside>
+<div id="blanco"></div>
+<section id="final" hidden>
+  <h2 tabindex="-1">Saliste.</h2>
+  <p class="t"></p>
+  <p>Este era el cuarto de práctica. Los de verdad duran 60 minutos y se juegan en equipo. Te ganaste 10% de descuento con el código <b>CERROJO</b>, que ya está puesto en tu reserva.</p>
+  <div class="acc"><a class="btn dos" href="../reservar.html">Reservar un cuarto</a><a class="lk" href="../index.html">Ver el sitio completo</a><button class="lk" id="otra" type="button" style="background:none;border:0;padding:0">Jugar otra vez</button></div>
+</section>
+<noscript><p style="position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#05060f">El cuarto necesita JavaScript. <a href="../index.html">Ver el sitio sin juego</a></p></noscript>
+<script type="application/json" id="datos">{"precios":[{"min":2,"max":2,"pp":390},{"min":3,"max":3,"pp":350},{"min":4,"max":4,"pp":320},{"min":5,"max":6,"pp":290},{"min":7,"max":8,"pp":270}],"descuentoEntreSemana":50,"cupon":{"codigo":"CERROJO","pct":10},"sedes":[{"id":"roma","nombre":"Casa Roma","ciudad":"Ciudad de México","dir":"Calle Cerrajeros 60, Roma Norte","nota":"La casa original, con los cinco cuartos y un patio para eventos.","llegar":[["Metro","A 6 minutos a pie de Insurgentes, línea 1."],["Bici","Hay racks en la entrada para ocho bicicletas."],["Coche","Estacionamiento con convenio a media cuadra: 60 pesos por tres horas."]],"tel":"55 5555 0160"},{"id":"americana","nombre":"Casa Americana","ciudad":"Guadalajara","dir":"Calle Picaporte 118, Colonia Americana","nota":"Tres cuartos en una sola planta, sin escalones de la banqueta al juego.","llegar":[["Tren ligero","A 8 minutos a pie de Juárez, líneas 1 y 2."],["Bici","Los racks están en el pasillo lateral."],["Coche","Seis lugares propios, sin costo mientras juegas."]],"tel":"33 5555 0118"}],"cuartos":[{"id":"tranvia","nombre":"El último tranvía","corto":"Es 1957 y te quedaste dormido en la Ruta 47. El tranvía sigue avanzando, pero ya no hay conductor.","color":"#8f4a06","min":2,"max":6,"edad":10,"dif":2,"nivel":"Fácil","miedo":"Sin sustos","donde":"Casa Roma y Casa Americana","foto":"https://images.unsplash.com/photo-1784557301252-d9e534928819?auto=format&fit=crop&ar=8:5&w=900&q=75"},{"id":"botica","nombre":"La botica de doña Remedios","corto":"Doña Remedios curaba todo menos su mala memoria. Escondió su última receta en la botica y hoy la necesitas.","color":"#0d7a5c","min":2,"max":5,"edad":12,"dif":3,"nivel":"Media","miedo":"Sin sustos","donde":"Casa Roma y Casa Americana","foto":"https://images.unsplash.com/photo-1788487638290-b93e4e9333a0?auto=format&fit=crop&ar=8:5&w=900&q=75"},{"id":"submarino","nombre":"Submarino Axolote","corto":"Hay un submarino secreto bajo los canales de Xochimilco. Su tripulación son ajolotes y necesitan refuerzos.","color":"#0b7487","min":2,"max":8,"edad":6,"dif":1,"nivel":"Muy fácil","miedo":"Sin sustos","donde":"Casa Roma y Casa Americana","foto":"https://images.unsplash.com/photo-1791218611508-28745922e368?auto=format&fit=crop&ar=8:5&w=900&q=75"},{"id":"cine","nombre":"Función de medianoche","corto":"El cine Ópalo cerró en 1983 a media película. Esta noche el proyector se encendió solo.","color":"#a3163a","min":3,"max":7,"edad":14,"dif":4,"nivel":"Difícil","miedo":"Con sustos","donde":"Casa Roma","foto":"https://images.unsplash.com/photo-1577382144834-8a80d92b925c?auto=format&fit=crop&ar=8:5&w=900&q=75"},{"id":"boveda","nombre":"Bóveda 9","corto":"Un banco te contrató para probar su bóveda. Si logras salir con el lingote, tendrán que cambiarla.","color":"#39435a","min":4,"max":8,"edad":14,"dif":5,"nivel":"Muy difícil","miedo":"Sin sustos","donde":"Casa Roma","foto":"https://images.unsplash.com/photo-1566254488277-aebfe9ebb6a8?auto=format&fit=crop&ar=8:5&w=900&q=75"}]}</script>
+<script>addEventListener('error', () => { if (!document.body.classList.contains('despierto')) document.getElementById('cargando').innerHTML = 'No pudimos abrir el cuarto en este navegador. <a href="../index.html" style="pointer-events:auto">Ver el sitio</a>'; }, true);</script>
+<script type="module" src="juego.js"></script>
+</body>
+</html>

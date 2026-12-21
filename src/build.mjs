@@ -1,12 +1,13 @@
 // Genera las páginas de docs/ a partir de data.mjs. Uso: node src/build.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cuartos, sedes, precios, descuentoEntreSemana, cupon, dificultad, sustos, faq } from './data.mjs';
-import { foto } from './fotos.mjs';
+import { foto, fotos } from './fotos.mjs';
 
 const URL_BASE = 'https://juanpablobar.github.io/doble-llave/';
 const docs = new URL('../docs/', import.meta.url);
 mkdirSync(new URL('cuartos/', docs), { recursive: true });
 mkdirSync(new URL('img/', docs), { recursive: true });
+mkdirSync(new URL('dentro/', docs), { recursive: true });
 
 // Una llave con dos ojos: la "doble llave".
 const llave = '<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="28" cy="12" r="8"/><path d="M20 15v21M20 27h8M20 36h6"/></g>';
@@ -278,4 +279,64 @@ page({
   base: '\n<base href="/doble-llave/">', // GitHub Pages sirve el 404 desde cualquier ruta
   body: () => `<section class="q-hero"><div class="wrap q-in"><div><h1>Esta puerta no lleva a ningún lado</h1><p>La página que buscas no existe o cambió de lugar.</p><p class="acc"><a class="btn" href="index.html">Volver a la casa</a></p></div>${foto('recepcion', { alt: true, pronto: true })}</div></section>`,
 });
+/* ---------- Dentro: la versión jugable en 3D (el juego vive en docs/dentro/) ---------- */
+for (const s of sedes) writeFileSync(new URL(`img/mapa-${s.id}.svg`, docs), croquis[s.id].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" ') + '\n');
+const datosJuego = {
+  precios, descuentoEntreSemana, cupon: { codigo: cupon.codigo, pct: cupon.pct }, sedes,
+  cuartos: cuartos.map(q => ({ id: q.id, nombre: q.nombre, corto: q.corto, color: q.color, min: q.min, max: q.max, edad: q.edad, dif: q.dif, nivel: dificultad[q.dif], miedo: sustos[q.susto], donde: enSedes(q), foto: `https://images.unsplash.com/photo-${fotos[q.id][0]}?auto=format&fit=crop&ar=8:5&w=900&q=75` })),
+};
+writeFileSync(new URL('dentro/index.html', docs), `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estás adentro | Doble Llave</title>
+<meta name="description" content="Se cerró la puerta y se fue la luz. Explora el cuarto, resuelve los acertijos y encuentra la salida.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:title" content="Estás adentro de Doble Llave">
+<meta property="og:description" content="Se cerró la puerta y se fue la luz. ¿Puedes salir?">
+<meta property="og:image" content="${URL_BASE}img/dentro.png">
+<meta property="og:url" content="${URL_BASE}dentro/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="vista" aria-label="Cuarto cerrado en 3D. Usa las flechas para girar y la lista de objetos para interactuar." role="img"></canvas>
+<div class="parpado a"></div><div class="parpado b"></div>
+<p id="cargando">Abriendo los ojos…</p>
+<div class="barra">
+  <h1>${logo}Doble Llave</h1>
+  <button class="chip" id="mudo" type="button" aria-pressed="false">Silenciar</button>
+  <a class="chip verde" href="../index.html">Salir al sitio</a>
+</div>
+<div id="objetos" role="group" aria-label="Objetos del cuarto"></div>
+<p id="ayuda">Arrastra para mirar alrededor y toca lo que te llame la atención</p>
+<button class="giro" id="izq" type="button" aria-label="Girar a la izquierda">‹</button>
+<button class="giro" id="der" type="button" aria-label="Girar a la derecha">›</button>
+<div id="pista-obj" hidden></div><div id="marca" hidden></div>
+<div id="voz" role="status"><b>Inés</b><p></p></div>
+<div class="abajo">
+  <button class="chip" id="pedir" type="button">Pedir pista</button>
+  <div id="cosas"><button class="chip" id="i-llave" type="button" hidden>Llave de latón</button><button class="chip" id="i-num" type="button" hidden></button><button class="chip" id="i-uv" type="button" aria-pressed="false" hidden><span>Luz negra</span></button></div>
+</div>
+<aside id="panel" aria-label="Lo que encontraste" hidden><button id="cerrar" type="button" aria-label="Cerrar">×</button><div id="hoja"></div></aside>
+<div id="blanco"></div>
+<section id="final" hidden>
+  <h2 tabindex="-1">Saliste.</h2>
+  <p class="t"></p>
+  <p>Este era el cuarto de práctica. Los de verdad duran 60 minutos y se juegan en equipo. Te ganaste ${cupon.pct}% de descuento con el código <b>${cupon.codigo}</b>, que ya está puesto en tu reserva.</p>
+  <div class="acc"><a class="btn dos" href="../reservar.html">Reservar un cuarto</a><a class="lk" href="../index.html">Ver el sitio completo</a><button class="lk" id="otra" type="button" style="background:none;border:0;padding:0">Jugar otra vez</button></div>
+</section>
+<noscript><p style="position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#05060f">El cuarto necesita JavaScript. <a href="../index.html">Ver el sitio sin juego</a></p></noscript>
+<script type="application/json" id="datos">${JSON.stringify(datosJuego)}</script>
+<script>addEventListener('error', () => { if (!document.body.classList.contains('despierto')) document.getElementById('cargando').innerHTML = 'No pudimos abrir el cuarto en este navegador. <a href="../index.html" style="pointer-events:auto">Ver el sitio</a>'; }, true);</script>
+<script type="module" src="juego.js"></script>
+</body>
+</html>
+`);
 console.log('Sitio generado en docs/');

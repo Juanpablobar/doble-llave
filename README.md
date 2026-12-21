@@ -14,9 +14,17 @@ Sitio web de demostración para un local de escape rooms ficticio, con casas en 
 - Un candado que se abre con datos escondidos en las páginas de los cuartos y da un descuento
 - Reserva de prueba con disponibilidad de ejemplo y total en vivo (no envía ni guarda datos)
 
+## Versión interactiva
+
+**Entrar al cuarto:** https://juanpablobar.github.io/doble-llave/dentro/
+
+![El cuarto interactivo](docs/img/dentro.png)
+
+Un cuarto en 3D que se juega en el navegador, en computadora o celular. Los cuartos, precios y casas del sitio son objetos del lugar, y al salir se gana el descuento. Usa [Three.js](https://threejs.org) desde jsDelivr. El cuarto está en `docs/dentro/cuarto.js` y los acertijos en `docs/dentro/juego.js`; su página la genera `src/build.mjs`.
+
 ## Cómo editarlo
 
-Es HTML, CSS y JavaScript sin dependencias. Los textos, precios, cuartos y sucursales están en `src/data.mjs`; las fotografías, en `src/fotos.mjs`. Después de cambiarlos, regenera las páginas:
+El sitio es HTML, CSS y JavaScript sin dependencias. Los textos, precios, cuartos y sucursales están en `src/data.mjs`; las fotografías, en `src/fotos.mjs`. Después de cambiarlos, regenera las páginas:
 
 ```
 node src/build.mjs
