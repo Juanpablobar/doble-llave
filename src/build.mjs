@@ -64,7 +64,7 @@ ${body(up)}
     <div><h2>Visítanos</h2>${sedes.map(s => `<p><b>${s.nombre}</b><br>${s.dir}<br>${s.tel}</p>`).join('')}</div>
     <div><h2>Horario</h2><p>Martes a viernes<br>13:00 a 22:00</p><p>Sábado y domingo<br>10:00 a 22:00</p><p>Lunes cerrado</p></div>
   </div>
-  <p class="wrap legal">Sitio de demostración. Doble Llave es un negocio ficticio: las direcciones, los teléfonos y las reservas no son reales. Fotografías de <a href="https://unsplash.com/license">Unsplash</a>.</p>
+  <p class="wrap legal">Sitio de demostración. Doble Llave es un negocio ficticio: las direcciones, los teléfonos y las reservas no son reales. Fotografías de <a href="https://unsplash.com/license">Unsplash</a>. Muestra diseñada por Campao. <a href="https://campao.com.mx/?utm_source=muestra-doble-llave" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600">Quiero una página para mi negocio</a>.</p>
 </footer>
 ${data}<script src="${up}app.js" defer></script>
 </body>
